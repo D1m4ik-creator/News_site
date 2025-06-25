@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Детали Статьи</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html">Главная</a>
+            <button id="logout-button">Выйти</button>
+        </nav>
+
+        <h1 id="article-title"></h1>
+        <p>Автор: <span id="article-author"></span></p>
+        <div id="article-content"></div>
+        
+        <div class="btn-group">
+            <a id="edit-button" class="btn-link" style="background-color: #ffc107; color: #333;">Редактировать</a>
+            <button id="delete-button" class="danger">Удалить</button>
+        </div>
+        
+        <div id="error-message" class="error-message" style="display:none;"></div>
+        <a href="index.html" style="display: block; margin-top: 20px;">Назад к списку</a>
+    </div>
+
+    <script type="module" src="js/article-detail.js"></script>
+</body>
+</html>

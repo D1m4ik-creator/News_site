@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Вход</h1>
+        <div id="error-message" class="error-message" style="display:none;"></div>
+        <form id="login-form">
+            <div>
+                <label for="username">Имя пользователя:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div>
+                <label for="password">Пароль:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Войти</button>
+        </form>
+        <p class="auth-link">Создать аккаунт? <a href="/register.html">Зарегистрироваться</a></p>
+    </div>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module">
+        import { login, isAuthenticated } from './js/auth.js';
+
+        // Если пользователь уже аутентифицирован, перенаправляем на главную
+        if (isAuthenticated()) {
+            window.location.href = '/index.html';
+        }
+
+        const loginForm = document.getElementById('login-form');
+        const errorMessageElement = document.getElementById('error-message');
+
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault(); // Предотвращаем стандартную отправку формы
+            errorMessageElement.style.display = 'none'; // Скрываем предыдущие ошибки
+            errorMessageElement.textContent = '';
+
+            const username = loginForm.username.value;
+            const password = loginForm.password.value;
+
+            try {
+                const success = await login(username, password);
+                if (success) {
+                    window.location.href = '/index.html'; // Перенаправляем на главную страницу
+                } else {
+                    errorMessageElement.textContent = 'Неверное имя пользователя или пароль.';
+                    errorMessageElement.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessageElement.textContent = error.message || 'Произошла ошибка при входе.';
+                errorMessageElement.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

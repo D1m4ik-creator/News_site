@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список статей</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html">Главная</a>
+            <button id="logout-button">Выйти</button>
+        </nav>
+
+        <h1>Мои Статьи</h1>
+
+        <div class="search-bar" style="margin-bottom: 20px;">
+            <input type="text" id="search-input" placeholder="Поиск статей по заголовку или содержанию..." style="width: 70%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+            <button id="search-button" style="padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Найти</button>
+            <button id="reset-search-button" style="padding: 8px 15px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 5px;">Сбросить</button>
+        </div>
+        <a href="create-edit-article.html" class="btn-link">Создать новую статью</a>
+        <div id="articles-list">
+            <p>Загрузка статей...</p>
+        </div>
+        <main>
+            <div id="error-message" style="display: none; color: red;"></div>
+            <div class="pagination-controls" style="margin-top: 20px; text-align: center;">
+                <button id="prev-page-button" disabled>Предыдущая</button>
+                <span id="page-info">Загрузка...</span> <button id="next-page-button" disabled>Следующая</button>
+            </div>
+        </main>
+
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
