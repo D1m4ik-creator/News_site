@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Детали Статьи</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/article_detail.css">    
 </head>
 <body>
     <div class="container">
@@ -12,19 +14,29 @@
             <a href="index.html">Главная</a>
             <button id="logout-button">Выйти</button>
         </nav>
-
         <h1 id="article-title"></h1>
-        <p>Автор: <span id="article-author"></span></p>
+        <p><strong>Автор: </strong><span id="article-author"></span></p>
+        <div class="actions-wrapper">
+            <i id="favorite-icon" class="fa-regular fa-star favorite-icon"></i>
+            <div class="likes-container">
+                <i id="like-icon" class="fa-regular fa-thumbs-up like-icon"></i>
+                <span id="like-count" class="like-count">0</span>
+            </div>
+        </div>
         <div id="article-content"></div>
         
         <div class="btn-group">
             <a id="edit-button" class="btn-link" style="background-color: #ffc107; color: #333;">Редактировать</a>
             <button id="delete-button" class="danger">Удалить</button>
         </div>
-        
+
         <div id="error-message" class="error-message" style="display:none;"></div>
         <a href="index.html" style="display: block; margin-top: 20px;">Назад к списку</a>
+        <div id="article-source-url" style="margin-bottom: 20px;">
+            <p><strong>Источник: </strong><a id="source-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+        </div>
     </div>
+
 
     <script type="module" src="js/article-detail.js"></script>
 </body>

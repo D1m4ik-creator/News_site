@@ -24,7 +24,20 @@
                 <label for="content">Содержание:</label>
                 <textarea id="content" name="content" rows="10" required></textarea>
             </div>
-            <button type="submit" id="submit-button">Создать статью</button>
+
+            <div class="voice-input-section" style="margin-top: 20px; padding: 15px; border: 1px solid #eee; border-radius: 8px; background-color: #f9f9f9;">
+                <h3>Голосовой ввод для содержания</h3>
+                <button type="button" id="start-recording" style="padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px;">Начать запись</button>
+                <button type="button" id="stop-recording" disabled style="padding: 10px 15px; background-color: #dc3545; color: white; border: none; border-radius: 4px; cursor: not-allowed;">Остановить запись</button>
+                <span id="recording-status" style="margin-left: 15px; color: #666;">Готов к записи</span>
+                <div style="margin-top: 10px;">
+                    <label for="transcribed-preview">Предварительный просмотр распознанного текста:</label>
+                    <textarea id="transcribed-preview" rows="3" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-top: 5px;" readonly></textarea>
+                    <button type="button" id="insert-text-button" disabled style="padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: not-allowed; margin-top: 10px;">Вставить в содержание</button>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-button" style="margin-top: 20px;">Создать статью</button>
             <button type="button" onclick="window.location.href='/index.html'">Отмена</button>
         </form>
     </div>

@@ -8,9 +8,12 @@
 </head>
 <body>
     <div class="container">
-        <nav>
+        <nav class="nav-container">
             <a href="index.html">Главная</a>
-            <button id="logout-button">Выйти</button>
+            <div class="nav-buttons">
+                <button onclick="window.location.href='profile.html'" class="btn">Профиль</button>
+                <button id="logout-button" >Выйти</button>
+            </div>
         </nav>
 
         <h1>Мои Статьи</h1>
@@ -20,7 +23,9 @@
             <button id="search-button" style="padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">Найти</button>
             <button id="reset-search-button" style="padding: 8px 15px; background-color: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 5px;">Сбросить</button>
         </div>
+        <button id="parse-news-button" class="btn-link" style="background-color: #28a745; color: white; border: none; border-radius: 4px; padding: 10px 15px; cursor: pointer; margin-right: 10px;">Запустить парсинг новостей</button>
         <a href="create-edit-article.html" class="btn-link">Создать новую статью</a>
+
         <div id="articles-list">
             <p>Загрузка статей...</p>
         </div>

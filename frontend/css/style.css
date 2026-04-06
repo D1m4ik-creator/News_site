@@ -98,7 +98,9 @@ textarea {
 }
 
 .article-item h3 a:hover {
-    text-decoration: underline;
+    text-decoration: none;
+    color: #0056b3;   
+    
 }
 
 /* Стили для ссылок кнопок */
@@ -129,4 +131,35 @@ textarea {
 
 .auth-link a:hover {
     text-decoration: underline;
+}
+
+.nav-container {
+    display: flex;              /* Включаем Flexbox */
+    justify-content: space-between; /* Элементы слева и справа */
+    align-items: center;        /* Выравнивание по вертикали */
+    padding: 10px 20px;         /* Отступы */
+}
+
+.nav-buttons {
+    display: flex;              /* Кнопки будут рядом друг с другом */
+    gap: 10px;                  /* Расстояние между кнопками */
+}
+
+/* Стили для ссылок на статьи */
+.article-link {
+    color: #007BFF;       /* Цвет текста, как на скриншоте */
+    font-size: 18px;      /* Размер шрифта */
+    font-family: sans-serif; /* Шрифт */
+    text-decoration: none;   /* Убираем подчеркивание по умолчанию */
+    transition: color 0.2s; /* Плавное изменение цвета при ховере */
+}
+
+.article-link:hover {
+    text-decoration: none;   /* Убираем подчеркивание при наведении */
+    color: #0056b3;          /* Немного темнее при наведении (опционально) */
+}
+
+#avatar-preview {
+    border-radius: 35%;
+    object-fit: cover;
 }

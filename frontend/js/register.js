@@ -2,6 +2,7 @@
 import { callApi } from './api.js'; // Импортируем вашу функцию callApi
 import { login } from './auth.js'; // Возможно, вам понадобится функция login для автоматического входа после регистрации
 
+
 document.addEventListener('DOMContentLoaded', () => {
     const registerForm = document.getElementById('registerForm');
     const messageDiv = document.getElementById('message');
@@ -26,12 +27,12 @@ document.addEventListener('DOMContentLoaded', () => {
             // Предполагаемый эндпоинт регистрации для Djoser
             const registrationData = await callApi('auth/users/', {
                 method: 'POST',
-                body: JSON.stringify({
+                body: {
                     username: username,
                     email: email,
                     password: password,
                     re_password: re_password // Djoser ожидает re_password для подтверждения
-                }),
+                },
                 // Заголовок Content-Type уже установлен в getAuthHeaders, но можно указать явно
                 headers: {
                     'Content-Type': 'application/json'
@@ -78,3 +79,35 @@ document.addEventListener('DOMContentLoaded', () => {
         messageDiv.classList.add(type);
     }
 });
+
+// window.handleGoogleLogin = async (response) => {
+//     console.log("Google ID Token:", response.credential);
+//     const errorMessageElement = document.getElementById('error-message');
+//     if (errorMessageElement) errorMessageElement.style.display = 'none';
+
+//     try {
+//         const apiResponse = await callApi('auth/google/', {
+//             headers: { 'Content-Type': 'application/json' },
+//             method: 'POST',
+//             body: JSON.stringify({ access_token: response.credential }),
+//         });
+        
+//         const data = await apiResponse.json();
+
+//         if (data && data.key) {
+//             localStorage.setItem('accessToken', data.key);
+//         } else if (data && data.access_token) {
+//             localStorage.setItem('accessToken', data.access_token);
+//         } else {
+//             throw new Error('Не удалось получить токен аутентификации от сервера.');
+//         }
+        
+//         window.location.href = '/index.html';
+//     } catch (error) {
+//         console.error('Ошибка аутентификации через Google:', error);
+//         if (errorMessageElement) {
+//             errorMessageElement.textContent = `Вход через Google не удался: ${error.message}`;
+//             errorMessageElement.style.display = 'block';
+//         }
+//     }
+// };

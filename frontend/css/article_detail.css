@@ -1,0 +1,84 @@
+/* Дополнительное оформление для удобства чтения */
+#article-content {
+    line-height: 1.6;
+    font-size: 16px;
+    margin: 20px 0;
+}
+#article-content h2 {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #2a4d9b;
+}
+#article-content p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+#article-content ul {
+    margin: 10px 0 20px 20px;
+    list-style-type: disc;
+}
+#article-content strong {
+    color: #222;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.btn-group {
+    margin-top: 20px;
+}
+.btn-link {
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.danger {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+.favorite-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+.favorite-icon {
+    cursor: pointer;
+    font-size: 24px;
+    color: #ccc; /* Цвет по умолчанию (не в избранном) */
+    padding: 5px; /* Добавляем отступ для фона */
+    border-radius: 50%; /* Скругляем углы для эффекта круга */
+    transition: 
+        color 0.2s ease-in-out, 
+        background-color 0.2s ease-in-out; /* Анимируем цвет и фон */
+}
+
+/* 💡 Эффект при наведении на пустую иконку */
+.favorite-icon:hover {
+    color: #b1b1b1;
+}
+
+/* 💡 Стили для активной иконки (в избранном) */
+.favorite-icon.active {
+    color: #ffc107; /* Золотой цвет для иконки */
+    background-color: rgba(255, 193, 7, 0.1); /* Полупрозрачный фон */
+}
+
+/* 💡 Эффект при наведении на активную иконку */
+.favorite-icon.active:hover {
+    background-color: rgba(255, 193, 7, 0.2); /* Немного более плотный фон при наведении */
+}
+
+.actions-wrapper {
+    display: flex; /* Активирует Flexbox */
+    align-items: center; /* Выравнивает элементы по вертикали по центру */
+    gap: 10px; /* Добавляет пробел между элементами. Можно использовать margin-right у первого элемента, но gap удобнее. */
+}

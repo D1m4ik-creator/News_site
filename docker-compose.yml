@@ -1,0 +1,88 @@
+services:
+  db:
+    image: postgres:15 # Используем версию 15, как показали логи
+    environment:
+      POSTGRES_DB: drf_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: L7062006v.
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.dockerfile
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: drf_db
+      DATABASE_USER: drf_user
+      DATABASE_PASSWORD: L7062006v.
+      DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: "localhost 127.0.0.1 backend" # Используйте пробел в качестве разделителя, парсится сплитом в setting.py drf проекта
+    expose:
+      - 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./drf:/app
+      - static_volume:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    image: nginx:latest
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - static_volume:/app/staticfiles
+    ports:
+      - "5000:5000"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: always
+
+    elasticsearch:
+      image: docker.elastic.co/elasticsearch/elasticsearch:9.0.3
+      container_name: elasticsearch
+      environment:
+        - discovery.type=single-node
+        - xpack.security.enabled=false
+        - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      volumes:
+        - esdata:/usr/share/elasticsearch/data
+      ports:
+        - "9200:9200"
+  worker:
+    build:
+      context: .
+      dockerfile: docker/backend.dockerfile
+    command: celery -A drf worker -l info -P threads
+    working_dir: /app/drf
+    volumes:
+      - .:/app
+    depends_on:
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata: # Именованный том для данных PostgreSQL
+  static_volume: # Именованный том для собранных статических файлов Django
+  esdata:

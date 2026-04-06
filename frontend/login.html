@@ -6,24 +6,44 @@
     <title>Вход</title>
     
     <link rel="stylesheet" href="css/style.css">
+    <link type="text/css" rel="stylesheet" href="https://www.gstatic.com/firebasejs/ui/6.0.1/firebase-ui-auth.css" />
+    <!-- Используем Tailwind CSS для красивого оформления -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
-<body>
-    <div class="container">
-        <h1>Вход</h1>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="container bg-white p-8 rounded-2xl shadow-lg w-full max-w-md text-center">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">Вход</h1>
         <div id="error-message" class="error-message" style="display:none;"></div>
-        <form id="login-form">
+        <form id="login-form" class="auth-form">
             <div>
-                <label for="username">Имя пользователя:</label>
-                <input type="text" id="username" name="username" required>
+                <label for="username" class="sr-only">Имя пользователя:</label>
+                <input type="text" id="username" name="username" placeholder="Имя пользователя" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
             <div>
-                <label for="password">Пароль:</label>
-                <input type="password" id="password" name="password" required>
+                <label for="password" class="sr-only">Пароль:</label>
+                <input type="password" id="password" name="password" placeholder="Пароль" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
-            <button type="submit">Войти</button>
+            <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md font-medium hover:bg-blue-700 transition-colors">Войти</button>
         </form>
-        <p class="auth-link">Создать аккаунт? <a href="/register.html">Зарегистрироваться</a></p>
+
+        <p class="auth-link" class="mt-4 text-sm text-gray-600">Создать аккаунт? <a href="/register.html" class="text-blue-600 hover:underline">Зарегистрироваться</a></p>
+        <hr class="my-6 border-gray-300">
+        <!-- Кнопка Google Sign-In -->
+        <button id="google-sign-in-button" class="w-full flex items-center justify-center px-4 py-2 border border-gray-300 rounded-md shadow-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <svg class="h-5 w-5 mr-2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.52-.2-2.24H12v4.26h6.15c-.25 1.63-1.07 3.1-2.38 4.04v3.5h4.51c2.6-2.39 4.12-5.91 4.12-10.46z" fill="#4285F4"/><path d="M12 23.99c3.08 0 5.66-1.01 7.55-2.73l-4.51-3.5c-1.24.84-2.8 1.34-4.24 1.34-3.51 0-6.49-2.35-7.53-5.51H2.43v3.54c2.04 4.02 6.13 6.9 9.57 6.9z" fill="#34A853"/><path d="M4.47 14.19c-.43-1.28-.68-2.65-.68-4.14s.25-2.85.68-4.14V2.43H.96c-.66 1.43-1.03 3.03-1.03 4.67s.37 3.24 1.03 4.67l3.51 2.92z" fill="#FBBC05"/><path d="M12 4.1c1.82 0 3.33.63 4.58 1.75l3.96-3.95C17.65.68 14.9 0 12 0 8.87 0 4.78 2.88 2.74 6.9l3.51 2.92c1.04-3.16 4.02-5.51 7.53-5.51z" fill="#EA4335"/></svg>
+            Войти через Google
+        </button>
     </div>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <!-- FirebaseUI SDK -->
+    <script src="https://www.gstatic.com/firebasejs/ui/6.0.1/firebase-ui-auth.js"></script>
+    
     <script type="module" src="js/auth.js"></script>
     <script type="module">
         import { login, isAuthenticated } from './js/auth.js';
@@ -54,6 +74,52 @@
                 }
             } catch (error) {
                 errorMessageElement.textContent = error.message || 'Произошла ошибка при входе.';
+                errorMessageElement.style.display = 'block';
+            }
+        });
+    </script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAUiq-yTCm6gzxj4tFe0Ljy5r7x4TOmUl4",
+            authDomain: "drf-aouth.firebaseapp.com",
+            projectId: "drf-aouth",
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        // Обработчик для кнопки Google Sign-In
+        document.getElementById('google-sign-in-button').addEventListener('click', async () => {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            try {
+                const result = await auth.signInWithPopup(provider);
+                const idToken = await result.user.getIdToken();
+
+                // Отправляем ID Token на наш Django-бэкенд для верификации
+                const response = await fetch('http://localhost:8000/api/v1/auth/firebase/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idToken: idToken }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка сервера: ${response.status} ${response.statusText}`);
+                }
+                const data = await response.json();
+                
+                // --- ОБНОВЛЕННЫЙ КОД ---
+                // Теперь мы ожидаем и access, и refresh токены от Django
+                if (data.access && data.refresh) {
+                    localStorage.setItem('accessToken', data.access);
+                    localStorage.setItem('refreshToken', data.refresh);
+                    window.location.href = '/index.html';
+                } else {
+                    throw new Error('Сервер не вернул необходимые токены.');
+                }
+
+            } catch (error) {
+                console.error('Ошибка аутентификации:', error);
+                const errorMessageElement = document.getElementById('error-message');
+                errorMessageElement.textContent = error.message || 'Произошла ошибка при входе через Google.';
                 errorMessageElement.style.display = 'block';
             }
         });

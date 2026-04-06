@@ -1,0 +1,67 @@
+# -----------------------------
+# OS / Editor
+# -----------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# -----------------------------
+# Django
+# -----------------------------
+db.sqlite3
+drf/db.sqlite3
+staticfiles/
+drf/staticfiles/
+media/
+drf/media/
+*.log
+
+# Keep migrations, ignore only bytecode/cache inside them
+**/migrations/__pycache__/
+**/migrations/*.pyc
+
+# -----------------------------
+# Environment / secrets
+# -----------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+drf/testing/drf-aouth-firebase-adminsdk-fbsvc-b4c5ed1091.json
+
+# -----------------------------
+# Frontend tooling (if added later)
+# -----------------------------
+node_modules/
+dist/
+build/
+
+# -----------------------------
+# Docker / local runtime
+# -----------------------------
+*.pid
+*.seed
+*.stackdump

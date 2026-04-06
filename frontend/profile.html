@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html">Главная</a>
+            <button id="logout-button">Выйти</button>
+        </nav>
+
+        <h1>Профиль</h1>
+
+        <div class="profile-card">
+            <div class="avatar-container">
+                <img id="avatar-preview" src="https://storage.yandexcloud.net/my-project-avatars/admin.jpg" alt="Ваш аватар" width="150" height="150">
+                <button id="change-avatar-button">Изменить</button>
+            </div>
+            
+            <form id="avatar-form" style="display: none;">
+                <input type="file" id="avatar-input" name="avatar" accept="image/*" />
+                <button type="submit">Загрузить</button>
+                <button type="button" id="cancel-avatar-button">Отмена</button>
+            </form>
+            
+            <h2 id="profile-username">Загрузка...</h2>
+        </div>
+
+        <h3>Избранные статьи</h3>
+        <ul id="favorites-list"></ul>
+    </div>
+
+    <script type="module" src="js/profile.js"></script>
+</body>
+</html>

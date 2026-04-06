@@ -1,18 +1,10 @@
 // js/auth.js
 import { API_BASE_URL, callApi } from './api.js';
 
-/**
- * Проверяет, аутентифицирован ли пользователь.
- * @returns {boolean} True, если accessToken присутствует.
- */
 function isAuthenticated() {
     return localStorage.getItem('accessToken') !== null;
 }
 
-/**
- * Обновляет accessToken, используя refreshToken.
- * @returns {Promise<boolean>} True, если токен успешно обновлен, иначе False.
- */
 async function refreshAccessToken() {
     const refreshToken = localStorage.getItem('refreshToken');
     if (!refreshToken) {
@@ -48,17 +40,12 @@ async function refreshAccessToken() {
     }
 }
 
-/**
- * Входит пользователя в систему.
- * @param {string} username - Имя пользователя.
- * @param {string} password - Пароль.
- * @returns {Promise<boolean>} True, если вход успешен, иначе False.
- */
+
 async function login(username, password) {
     try {
-        const data = await callApi('token/', { // или 'token/obtain/'
+        const data = await callApi('token/', {
             method: 'POST',
-            body: JSON.stringify({ username, password }),
+            body: { username, password },
             headers: { 'Content-Type': 'application/json' }, // Специально для логина, без Auth заголовка
         });
 
@@ -71,20 +58,13 @@ async function login(username, password) {
     }
 }
 
-/**
- * Выходит пользователя из системы.
- */
 function logout() {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
     window.location.href = '/login.html'; // Перенаправляем на страницу входа
 }
 
-/**
- * Функция для проверки аутентификации перед доступом к защищенным страницам.
- * Вызывает refresh token, если access token истек.
- * @param {Function} callback - Функция, которая будет вызвана, если пользователь аутентифицирован.
- */
+
 async function checkAuthAndRedirect(callback) {
     if (isAuthenticated()) {
         const accessToken = localStorage.getItem('accessToken');
@@ -116,11 +96,4 @@ async function checkAuthAndRedirect(callback) {
 }
 
 
-// Добавляем обработчик для всех запросов с помощью fetch
-// Это не аналог перехватчиков Axios, но можно обернуть fetch.
-// Однако, для простоты, `callApi` уже включает логику получения токенов и ошибок.
-// Логику обновления токена лучше реализовать в callApi, как показано,
-// или при получении 401 ответа, попытаться обновить токен и повторить запрос.
-
-// Export functions
 export { isAuthenticated, login, logout, checkAuthAndRedirect, refreshAccessToken };

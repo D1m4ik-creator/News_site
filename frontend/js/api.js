@@ -1,12 +1,17 @@
-const API_BASE_URL = 'http://localhost:8000/api/v1'; 
+const API_BASE_URL = 'http://localhost:8000/api/v1';
 
 function getAuthHeaders() {
     const accessToken = localStorage.getItem('accessToken');
-    const headers = new Headers({
-        'Content-Type': 'application/json',
-    });
+    const headers = new Headers();
     if (accessToken) {
-        headers.append('Authorization', `Bearer ${accessToken}`);
+        // Проверяем, есть ли у токена уже префикс "Bearer "
+        if (accessToken.startsWith('Bearer ')) {
+            // Если да, используем его как есть
+            headers.append('Authorization', accessToken);
+        } else {
+            // Если нет, добавляем префикс "Bearer "
+            headers.append('Authorization', `Bearer ${accessToken}`);
+        }
     }
     return headers;
 }
@@ -20,7 +25,7 @@ async function handleApiResponse(response) {
     // Клонируем ответ, чтобы иметь возможность прочитать его текст
     // и, если нужно, распарсить как JSON. Это предотвращает ошибку
     // "body already used" при попытке прочитать его дважды.
-    const responseClone = response.clone(); 
+    const responseClone = response.clone();
 
     // Пытаемся прочитать ответ как текст
     let responseText;
@@ -42,7 +47,7 @@ async function handleApiResponse(response) {
         try {
             // Пытаемся распарсить текст как JSON для получения детальной ошибки
             if (responseText) { // Проверяем, что текст не пустой
-                 errorData = JSON.parse(responseText);
+                errorData = JSON.parse(responseText);
             }
         } catch (e) {
             // Если JSON невалиден, используем весь текст как часть ошибки
@@ -73,18 +78,48 @@ async function callApi(endpoint, options = {}) {
         urlToFetch = `${API_BASE_URL}/${endpoint}`;
     }
 
-    const headers = getAuthHeaders();
+    // Создаем копию заголовков для этого конкретного запроса
+    const requestHeaders = getAuthHeaders();
+    let body = options.body;
+    let finalBody = body;
 
+    // Сначала проверяем, является ли тело запроса файлом (Blob/FormData)
+    if (body instanceof Blob) {
+        // Оборачиваем Blob в FormData, чтобы Django мог его обработать через request.FILES
+        const formData = new FormData();
+        formData.append('audio_file', body, 'audio.webm'); // 'audio_file' - это имя поля на бэкенде
+        finalBody = formData;
+        // ВНИМАНИЕ: Заголовок Content-Type для FormData не добавляется.
+        // Браузер установит его автоматически на 'multipart/form-data'.
+    } else if (body instanceof FormData) {
+        // Если тело уже FormData, ничего не делаем.
+        finalBody = body;
+    } else if (body !== undefined && body !== null) {
+        // Если это не файл, предполагаем, что это JSON-объект.
+        requestHeaders.append('Content-Type', 'application/json');
+        finalBody = JSON.stringify(body);
+    }
+    // Если body == null/undefined, ничего не делаем.
+
+    // Объединяем пользовательские заголовки из options.headers с нашими
+    
+    if (options.headers) {
+        for (const [key, value] of Object.entries(options.headers)) {
+            requestHeaders.set(key, value);
+        }
+    }
     try {
         const response = await fetch(urlToFetch, {
-            headers: headers,
+            // Переносим все опции, кроме headers и body, чтобы избежать конфликтов
             ...options,
+            headers: requestHeaders,
+            body: finalBody,
         });
 
-        return await handleApiResponse(response); 
+        return await handleApiResponse(response);
 
     } catch (error) {
-        console.error('API Call Error:', error);
+        console.error('Ошибка вызова API:', error);
         throw error;
     }
 }
